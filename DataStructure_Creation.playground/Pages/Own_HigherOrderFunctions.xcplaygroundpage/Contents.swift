@@ -2,6 +2,11 @@ import UIKit
 
 var greeting = "Welcome to iMRhb 👋 code playground"
 
+/// - Sequence requires the ability to iterate through elements.
+/// - Collection adds capabilities such as indexing and multiple passes.
+/// - Every Collection is a Sequence, but not every Sequence is a Collection.
+/// This is why extending Sequence is more generic. It works even with custom sequences and iterators that aren't collections.
+
 /// ============== ``Map ==============
 ///
 extension Sequence {
