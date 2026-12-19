@@ -1,8 +1,5 @@
-//: [Previous](@previous)
-
 import Foundation
 
-var greeting = "Hello, playground"
+var greeting = "Welcome to iMRhb 👋 code playground"
 
-//: [Next](@next)
 print("THIS PART IS COMING SOON !")
