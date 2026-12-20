@@ -160,3 +160,77 @@ print("Most Frequent Number: ========== 🧑‍💻 🧑‍💻 🧑‍💻 🧑
 
 // MARK: Most Frequent Number
 
+/*
+ Approach: build the frequency Dictionary, then loop over it once.
+    Keep two variables: the best count so far and the number that has that count.
+ Time: O(n). Space: O(n).
+ Example: [1, 2, 1, 3, 2, 1] gives 1, because it appears 3 times.
+ Note: a single result variable would only hold the highest count. To answer which number, store the number as well.
+ */
+
+func getMostFrequent(_ nums: [Int]) -> Int? {
+    var bestCount = 1
+    var bestNumber: Int?
+    var frequencyMap: [Int: Int] = [:]
+    for num in nums {
+        frequencyMap[num, default: 0] += 1
+    }
+    /// Once you get the resultDict that will be having count of each and every no.
+    ///     then one more loop to get the highest
+    for (num, count) in frequencyMap {
+        if count > bestCount {
+            bestCount = count
+            bestNumber = num
+        }
+    }
+    return bestNumber
+}
+
+let sampleArray_mostFrequentNo = [2, 11, 5, 9, 4, 33, 10, 3]
+print("Most Frequent Number is: ", getMostFrequent(sampleArray_mostFrequentNo) ?? "No Such No.")
+let sampleArray_mostFrequentNumber = [2, 11, 5, 9, 4, 33, 10, 3, 5, 9]
+print("Most Frequent Number is: ", getMostFrequent(sampleArray_mostFrequentNumber) ?? "No Such No.")
+
+
+/*
+ Approach: one pass over the frequency Dictionary. Keep bestCount and a result array.
+    Bigger count: clear the array, add this number,
+    update bestCount. Equal count: append this number. Smaller count: skip.
+ 
+ Time: O(n). Space: O(n).
+ Example: [1, 2, 1, 2, 3] gives [1, 2] (in any order), because both appear 2 times.
+ Note: a Dictionary has no guaranteed order, so the order of the result array can vary. Use sorted() on the result if a fixed order is needed.
+ */
+
+func getMostFrequentHandleTies(_ nums: [Int]) -> [Int] {
+    var frequencyMap: [Int: Int] = [:]
+    var frequencyArray: [Int] = []
+    for num in nums {
+        frequencyMap[num, default: 0] += 1
+    }
+    /// Once you get the resultDict that will be having count of each and every no.
+    ///     then one more loop to get the highest
+    
+    var bestCount = 1
+    for (num, count) in frequencyMap {
+        if count > bestCount {
+            bestCount = count
+            frequencyArray = [num]
+        } else if count == bestCount && count > 1 {
+            frequencyArray.append(num)
+        }
+    }
+    return frequencyArray
+}
+
+let sampleArray_mostFrequentHandleTies = [2, 11, 5, 9, 4, 33, 10, 3, 2, 3, 2, 5, 5]
+print("Most Frequent Numbers that handle ties are: ", getMostFrequentHandleTies(sampleArray_mostFrequentHandleTies))
+
+
+// MARK: ========== 🧑‍💻 🧑‍💻 🧑‍💻 🧑‍💻 🧑‍💻 ==========
+
+print("Valid Anagram: ========== 🧑‍💻 🧑‍💻 🧑‍💻 🧑‍💻 🧑‍💻 ==========")
+
+// MARK: Valid Anagram
+
+
